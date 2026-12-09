@@ -36,11 +36,6 @@ add_custom_config() {
     echo "✓ Added custom configuration to $rc_file"
 }
 
-# Setup zsh
-if [ -f ".devcontainer/.zshrc" ]; then
-    add_custom_config "$HOME/.zshrc" ".devcontainer/.zshrc"
-fi
-
 # Setup bash
 if [ -f ".devcontainer/.bashrc" ]; then
     add_custom_config "$HOME/.bashrc" ".devcontainer/.bashrc"

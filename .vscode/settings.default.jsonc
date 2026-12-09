@@ -21,12 +21,6 @@
   "python.terminal.activateEnvInCurrentTerminal": true,
   "python.testing.pytestArgs": ["--no-cov"],
   "python.testing.pytestEnabled": false,
-  "terminal.integrated.profiles.linux": {
-    "zsh": {
-      "path": "/usr/bin/zsh"
-    }
-  },
-  "terminal.integrated.defaultProfile.linux": "zsh",
   "yaml.customTags": [
     "!secret scalar",
     "!include scalar",
