@@ -1,7 +1,7 @@
 {
   "name": "HA aircloudhome Dev Container",
   "image": "mcr.microsoft.com/devcontainers/python:3.14",
-  "postCreateCommand": "bash .devcontainer/setup-shell.sh && bash .devcontainer/setup-git.sh && script/setup/setup",
+  "postCreateCommand": "bash .devcontainer/setup-shell.sh && script/setup/setup",
   "containerEnv": {
     // Home Assistant version to install in the devcontainer.
     // Uncomment and set a specific version if needed (e.g., "2025.12.3").
@@ -123,10 +123,5 @@
       }
     }
   },
-  "mounts": [
-    // Mount host gitconfig for local development (ignored in Codespaces)
-    // In Codespaces, GitHub automatically configures Git with your account
-    "source=${localEnv:HOME}${localEnv:USERPROFILE}/.gitconfig,target=/home/vscode/.gitconfig.host,type=bind,consistency=cached,readonly"
-  ],
   "remoteUser": "vscode"
 }
