@@ -32,9 +32,9 @@ Uncomment and customize these badges if you want to use them:
 
 **This integration will set up the following platforms.**
 
-Platform | Description
--- | --
-`climate` | Air conditioning control (power, mode, temperature, fan speed, swing)
+| Platform  | Description                                                           |
+| --------- | --------------------------------------------------------------------- |
+| `climate` | Air conditioning control (power, mode, temperature, fan speed, swing) |
 
 ## 🚀 Quick Start
 
@@ -141,19 +141,19 @@ One climate entity is created per AC unit:
 
 ### During Setup
 
-Name | Required | Description
--- | -- | --
-Email | Yes | Your AirCloud Home account email address
-Password | Yes | Your account password
+| Name     | Required | Description                              |
+| -------- | -------- | ---------------------------------------- |
+| Email    | Yes      | Your AirCloud Home account email address |
+| Password | Yes      | Your account password                    |
 
 ### After Setup (Options)
 
 You can change these anytime by clicking **Configure**:
 
-Name | Default | Description
--- | -- | --
-Update Interval | 5 minutes | How often to poll the AirCloud Home cloud API (1–1440 minutes)
-Enable Debugging | Off | Enable extra debug logging
+| Name             | Default   | Description                                                    |
+| ---------------- | --------- | -------------------------------------------------------------- |
+| Update Interval  | 5 minutes | How often to poll the AirCloud Home cloud API (1–1440 minutes) |
+| Enable Debugging | Off       | Enable extra debug logging                                     |
 
 > **Note:** State updates are not real-time. The integration polls the cloud API at the configured interval. For most use cases the default 5-minute interval is sufficient. Setting a shorter interval increases API requests; setting a longer interval reduces responsiveness.
 
@@ -263,7 +263,7 @@ Both options give you the same fully-configured development environment with Hom
 >
 > Please be aware that AI-assisted development may result in unexpected behavior or edge cases that haven't been thoroughly tested. If you encounter any issues, please [open an issue](../../issues) on GitHub.
 >
-> *Note: This section can be removed or modified if AI assistance was not used in your integration's development.*
+> _Note: This section can be removed or modified if AI assistance was not used in your integration's development._
 
 ---
 

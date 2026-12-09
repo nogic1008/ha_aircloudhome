@@ -6,10 +6,10 @@ This document describes the AirCloud Home cloud API endpoints used by this integ
 
 AirCloud Home runs two independent clouds. An account exists in only one of them, depending on the mobile app it was created with, and the integration stores the region in the config entry (`region`).
 
-| Region (`region`) | Mobile app | Base URL |
-| ----------------- | ---------- | -------- |
-| `japan` (default) | Shirokuma-kun app (白くまくんアプリ) | `https://api-kuma.aircloudhome.com` |
-| `global` | airCloud Go (formerly airCloud Home), Europe and other countries | `https://api-global-prod.aircloudhome.com` |
+| Region (`region`) | Mobile app                                                       | Base URL                                   |
+| ----------------- | ---------------------------------------------------------------- | ------------------------------------------ |
+| `japan` (default) | Shirokuma-kun app (白くまくんアプリ)                             | `https://api-kuma.aircloudhome.com`        |
+| `global`          | airCloud Go (formerly airCloud Home), Europe and other countries | `https://api-global-prod.aircloudhome.com` |
 
 All endpoints below are identical in both regions unless noted. Entries created before region support have no `region` value and use the Japan API.
 
@@ -59,12 +59,12 @@ Authenticates a user and returns JWT access and refresh tokens.
 }
 ```
 
-| Field | Description |
-| ----- | ----------- |
-| `token` | JWT access token (valid for ~14 days: `access_token_expires_in` ms) |
-| `refreshToken` | JWT refresh token (valid for ~90 days: `refresh_token_expires_in` ms) |
-| `newUser` | Intended to indicate a new user, but observed to return `true` for existing users as well — exact semantics unclear |
-| `errorState` | `"NONE"` on success |
+| Field          | Description                                                                                                         |
+| -------------- | ------------------------------------------------------------------------------------------------------------------- |
+| `token`        | JWT access token (valid for ~14 days: `access_token_expires_in` ms)                                                 |
+| `refreshToken` | JWT refresh token (valid for ~90 days: `refresh_token_expires_in` ms)                                               |
+| `newUser`      | Intended to indicate a new user, but observed to return `true` for existing users as well — exact semantics unclear |
+| `errorState`   | `"NONE"` on success                                                                                                 |
 
 **Response — 401 Unauthorized:** Invalid email or password.
 
@@ -127,10 +127,10 @@ Returns all family groups the authenticated user belongs to.
 }
 ```
 
-| Field | Description |
-| ----- | ----------- |
-| `familyId` | Unique identifier for the family group — used in subsequent API calls |
-| `role.name` | User's role in the group (`OWNER`, etc.) |
+| Field       | Description                                                           |
+| ----------- | --------------------------------------------------------------------- |
+| `familyId`  | Unique identifier for the family group — used in subsequent API calls |
+| `role.name` | User's role in the group (`OWNER`, etc.)                              |
 
 ---
 
@@ -181,33 +181,33 @@ Returns all AC units (indoor units / IDUs) registered to a family group.
 
 **Key fields:**
 
-| Field | Values | Description |
-| ----- | ------ | ----------- |
-| `id` | integer | Device ID — used as `racId` in control commands |
-| `vendorThingId` | string | Vendor-assigned device identifier (contains partial MAC address) |
-| `model` | string | Manufacturer name (e.g. `"HITACHI"`) |
-| `serialNumber` | string | Unit serial number (observed to be `"XXXX-XXXX-XXXX"` in real data — may not be uniquely set per device) |
-| `name` | string | User-defined room name (may contain non-ASCII) |
-| `online` | boolean | Whether the device is currently reachable |
-| `power` | `"ON"` \| `"OFF"` | Current power state |
-| `mode` | see below | Current operating mode |
-| `fanSpeed` | see below | Current fan speed |
-| `fanSwing` | see below | Current swing direction |
-| `iduTemperature` | float | Target temperature (°C, 0.5° increments) |
-| `roomTemperature` | float | Current room temperature (°C) |
-| `humidity` | integer | Target humidity setting (40–60%) |
+| Field             | Values            | Description                                                                                              |
+| ----------------- | ----------------- | -------------------------------------------------------------------------------------------------------- |
+| `id`              | integer           | Device ID — used as `racId` in control commands                                                          |
+| `vendorThingId`   | string            | Vendor-assigned device identifier (contains partial MAC address)                                         |
+| `model`           | string            | Manufacturer name (e.g. `"HITACHI"`)                                                                     |
+| `serialNumber`    | string            | Unit serial number (observed to be `"XXXX-XXXX-XXXX"` in real data — may not be uniquely set per device) |
+| `name`            | string            | User-defined room name (may contain non-ASCII)                                                           |
+| `online`          | boolean           | Whether the device is currently reachable                                                                |
+| `power`           | `"ON"` \| `"OFF"` | Current power state                                                                                      |
+| `mode`            | see below         | Current operating mode                                                                                   |
+| `fanSpeed`        | see below         | Current fan speed                                                                                        |
+| `fanSwing`        | see below         | Current swing direction                                                                                  |
+| `iduTemperature`  | float             | Target temperature (°C, 0.5° increments)                                                                 |
+| `roomTemperature` | float             | Current room temperature (°C)                                                                            |
+| `humidity`        | integer           | Target humidity setting (40–60%)                                                                         |
 
 **`mode` values:**
 
-| API value | Meaning (on app) |
-| --------- | ------- |
-| `HEATING` | Heating (暖房) |
-| `COOLING` | Cooling (冷房) |
-| `FAN` | Fan (送風) |
-| `DRY` | Dry (除湿) |
-| `DRY_COOL` | Dry Cool (涼快) |
-| `AUTO` | Auto (自動) |
-| `UNKNOWN` | Unknown / other |
+| API value  | Meaning (on app) |
+| ---------- | ---------------- |
+| `HEATING`  | Heating (暖房)   |
+| `COOLING`  | Cooling (冷房)   |
+| `FAN`      | Fan (送風)       |
+| `DRY`      | Dry (除湿)       |
+| `DRY_COOL` | Dry Cool (涼快)  |
+| `AUTO`     | Auto (自動)      |
+| `UNKNOWN`  | Unknown / other  |
 
 **`fanSpeed` values:**
 
@@ -220,13 +220,13 @@ Returns all AC units (indoor units / IDUs) registered to a family group.
 
 **`fanSwing` values:**
 
-| API value | Meaning |
-| --------- | ------- |
-| `AUTO` | Auto swing |
-| `OFF` | Swing off |
-| `VERTICAL` | Vertical sweep |
+| API value    | Meaning          |
+| ------------ | ---------------- |
+| `AUTO`       | Auto swing       |
+| `OFF`        | Swing off        |
+| `VERTICAL`   | Vertical sweep   |
 | `HORIZONTAL` | Horizontal sweep |
-| `BOTH` | All directions |
+| `BOTH`       | All directions   |
 
 ---
 
@@ -255,18 +255,18 @@ Updates the operating state of an AC unit. All five required fields must be incl
 
 **Required fields:**
 
-| Field | Values | Description |
-| ----- | ------ | ----------- |
-| `power` | `"ON"` \| `"OFF"` | Power state |
-| `mode` | `HEATING` \| `COOLING` \| `FAN` \| `DRY` \| `DRY_COOL` \| `AUTO` \| `UNKNOWN` | Operating mode |
-| `fanSpeed` | `AUTO` \| `LV1` \| `LV2` \| `LV3` \| `LV4` \| `LV5` | Fan speed |
-| `fanSwing` | `AUTO` \| `OFF` \| `VERTICAL` \| `HORIZONTAL` \| `BOTH` | Swing direction |
-| `iduTemperature` | float (16–32, step 0.5) | Target temperature (°C) |
+| Field            | Values                                                                        | Description             |
+| ---------------- | ----------------------------------------------------------------------------- | ----------------------- |
+| `power`          | `"ON"` \| `"OFF"`                                                             | Power state             |
+| `mode`           | `HEATING` \| `COOLING` \| `FAN` \| `DRY` \| `DRY_COOL` \| `AUTO` \| `UNKNOWN` | Operating mode          |
+| `fanSpeed`       | `AUTO` \| `LV1` \| `LV2` \| `LV3` \| `LV4` \| `LV5`                           | Fan speed               |
+| `fanSwing`       | `AUTO` \| `OFF` \| `VERTICAL` \| `HORIZONTAL` \| `BOTH`                       | Swing direction         |
+| `iduTemperature` | float (16–32, step 0.5)                                                       | Target temperature (°C) |
 
 **Optional fields:**
 
-| Field | Values | Description |
-| ----- | ------ | ----------- |
+| Field      | Values                  | Description                                                                                                                               |
+| ---------- | ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
 | `humidity` | integer (40–60, step 5) | Target humidity (%). **Only valid when `mode` is `DRY` or `DRY_COOL`.** Including this field in any other mode returns `400 Bad Request`. |
 
 **Response — 200 OK:**

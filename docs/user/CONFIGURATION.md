@@ -26,11 +26,11 @@ These options are configured during initial setup via the Home Assistant UI.
 
 #### Credentials
 
-| Option | Type | Required | Description |
-|--------|------|----------|-------------|
-| **Region** | choice | Yes | **Japan** for Shirokuma-kun app accounts (default), **Europe / global** for airCloud Go accounts |
-| **Email** | string | Yes | Your AirCloud Home account email address |
-| **Password** | string | Yes | Your account password |
+| Option       | Type   | Required | Description                                                                                      |
+| ------------ | ------ | -------- | ------------------------------------------------------------------------------------------------ |
+| **Region**   | choice | Yes      | **Japan** for Shirokuma-kun app accounts (default), **Europe / global** for airCloud Go accounts |
+| **Email**    | string | Yes      | Your AirCloud Home account email address                                                         |
+| **Password** | string | Yes      | Your account password                                                                            |
 
 ### Options Flow (Reconfiguration)
 
@@ -44,10 +44,10 @@ After initial setup, you can modify settings:
 
 **Available options:**
 
-| Option | Default | Range | Description |
-|--------|---------|-------|-------------|
-| **Update interval (minutes)** | 5 | 1–1440 | How often to poll the cloud API |
-| **Enable debug logging** | Off | — | Enable detailed debug logging for troubleshooting |
+| Option                        | Default | Range  | Description                                       |
+| ----------------------------- | ------- | ------ | ------------------------------------------------- |
+| **Update interval (minutes)** | 5       | 1–1440 | How often to poll the cloud API                   |
+| **Enable debug logging**      | Off     | —      | Enable detailed debug logging for troubleshooting |
 
 ## Entity Configuration
 
@@ -96,9 +96,9 @@ This integration does not provide custom services. Use the standard Home Assista
 
 Set the operating mode.
 
-| Parameter | Type | Description |
-|-----------|------|-------------|
-| `entity_id` | string | Target climate entity |
+| Parameter   | Type   | Description                                      |
+| ----------- | ------ | ------------------------------------------------ |
+| `entity_id` | string | Target climate entity                            |
 | `hvac_mode` | string | `heat`, `cool`, `dry`, `fan_only`, `auto`, `off` |
 
 ### `climate.set_temperature`
