@@ -17,8 +17,10 @@ permissions: {}
 
 jobs:
   ruff:
-    name: "Ruff"
-    runs-on: "ubuntu-latest"
+    name: Ruff
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
     env:
       # Use repository variable vars.HA_VERSION if set, otherwise fall back to the default.
       # Set via: GitHub Settings > Secrets and variables > Variables > New repository variable
@@ -29,6 +31,7 @@ jobs:
         uses: actions/checkout@v7.0.1
 
       - name: Set up Python
+        id: setup-python
         uses: actions/setup-python@v7.1.0
         with:
           python-version: "3.14"
@@ -55,3 +58,23 @@ jobs:
 
       - name: Lint check
         run: script/lint-check
+
+  oxfmt:
+    name: Oxfmt
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout the repository
+        uses: actions/checkout@v7.0.1
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7.2.0
+        with:
+          node-version: lts/* # same version on .devcontainer/devcontainer.json
+
+      - name: Install oxfmt
+        run: npm install -g oxfmt
+
+      - name: Run oxfmt
+        run: oxfmt --check
