@@ -1,15 +1,8 @@
 // Please keep this file (mostly!) in sync with settings in .devcontainer/devcontainer.json
 {
   "chat.promptFiles": true,
-  "editor.tabSize": 4,
-  "editor.formatOnPaste": false,
   "editor.formatOnSave": true,
-  "editor.formatOnType": false,
   "files.eol": "\n",
-  "files.trimTrailingWhitespace": true,
-  "files.associations": {
-    "**/translations/*.json": "jsontranslation"
-  },
   "markdown.validate.enabled": false,
   "markdown.validate.fileLinks.enabled": "ignore",
   "markdown.validate.fragmentLinks.enabled": "ignore",
@@ -20,7 +13,6 @@
   "python.terminal.activateEnvironment": true,
   "python.terminal.activateEnvInCurrentTerminal": true,
   "python.testing.pytestArgs": ["--no-cov"],
-  "python.testing.pytestEnabled": false,
   "yaml.customTags": [
     "!secret scalar",
     "!include scalar",
@@ -38,24 +30,15 @@
     }
   },
   "[yaml]": {
-    "editor.defaultFormatter": "esbenp.prettier-vscode",
-    "editor.formatOnSave": true
+    "editor.defaultFormatter": "oxc.oxc-vscode"
   },
   "[json]": {
-    "editor.defaultFormatter": "esbenp.prettier-vscode",
-    "editor.formatOnSave": true
+    "editor.defaultFormatter": "oxc.oxc-vscode"
   },
   "[jsonc]": {
-    "editor.defaultFormatter": "esbenp.prettier-vscode",
-    "editor.formatOnSave": true
+    "editor.defaultFormatter": "oxc.oxc-vscode"
   },
-  "[jsontranslation]": {
-    "editor.defaultFormatter": "esbenp.prettier-vscode",
-    "editor.formatOnSave": false
-  },
-
   "json.schemas": [
-    // These values differs between working with devcontainer and locally, therefore their values should NOT be in sync!
     {
       "fileMatch": ["custom_components/*/manifest.json"],
       "url": "./schemas/json/manifest_schema.json"

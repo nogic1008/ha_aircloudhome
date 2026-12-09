@@ -3,10 +3,12 @@
     "charliermarsh.ruff",
     "davidanson.vscode-markdownlint",
     "EditorConfig.EditorConfig",
-    "esbenp.prettier-vscode",
+    "github.vscode-github-actions",
+    "github.vscode-pull-request-github",
     "ms-python.python",
     "ms-python.vscode-pylance",
     "ms-vscode-remote.remote-containers",
+    "oxc.oxc-vscode",
     "redhat.vscode-yaml"
   ]
 }
